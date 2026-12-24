@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TROBBU · Aura Owners Club</title>
+<meta name="description" content="Aura, la inteligencia de TROBBU Owners Club: propiedad fraccionada, su semana, renta, intercambio y servicio en villa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#17231d; --jungle:#123528; --jungle2:#0b241a; --ivory:#f6f0e4; --sand:#e9dcc3;
+  --gold:#c69a4b; --gold2:#e7c987; --terra:#b96a44; --muted:#68766d; --line:rgba(23,35,29,.12);
+  --glass:rgba(255,252,245,.72); --glass2:rgba(255,252,245,.5);
+  --shadow:0 24px 60px rgba(11,36,26,.16); --r:26px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:
+  radial-gradient(900px 520px at 85% -5%,rgba(198,154,75,.28),transparent 60%),
+  radial-gradient(800px 600px at -10% 30%,rgba(18,53,40,.16),transparent 60%),
+  linear-gradient(180deg,#f8f2e6,#f1e7d2 55%,#eadfc6);
+  padding-bottom:118px;overflow-x:hidden}
+::selection{background:rgba(198,154,75,.4)}
+button,a,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+button:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:12px}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:11px;font-weight:800;color:var(--gold)}
+.glass{background:linear-gradient(160deg,var(--glass),var(--glass2));backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);
+  border:1px solid rgba(255,255,255,.65);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.8);border-radius:var(--r)}
+/* header */
+header{position:sticky;top:calc(10px + env(safe-area-inset-top));z-index:50;margin-top:12px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px;border-radius:999px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#f3d9a0,var(--gold) 55%,#8a6425);color:#fff8ea;font-family:Fraunces,serif;font-size:20px;box-shadow:0 10px 24px rgba(138,100,37,.35)}
+.brand b{letter-spacing:.28em;font-size:15px}
+.brand small{display:block;letter-spacing:.18em;font-size:9px;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.head .pill{padding:10px 16px;border-radius:999px;background:var(--jungle);color:#f7ecd2;font-weight:700;font-size:13px;transition:.25s}
+.head .pill:hover{background:var(--jungle2)}
+/* hero */
+.hero{position:relative;margin-top:26px;border-radius:36px;overflow:hidden;color:#f8f1de;min-height:620px;display:flex;align-items:flex-end;
+  background:
+   linear-gradient(180deg,rgba(7,26,18,.08),rgba(7,26,18,.72) 78%),
+   radial-gradient(700px 420px at 78% 12%,rgba(231,201,135,.55),transparent 60%),
+   radial-gradient(520px 520px at 12% 88%,rgba(185,106,68,.5),transparent 62%),
+   linear-gradient(140deg,#1d4a36,#0b241a 58%,#071a12);
+  box-shadow:0 40px 90px rgba(11,36,26,.35)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(231,201,135,.35);border-radius:50%}
+.hero:before{width:560px;height:560px;right:-160px;top:-220px;animation:spin 46s linear infinite}
+.hero:after{width:360px;height:360px;right:-40px;top:-100px;animation:spin 32s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-in{position:relative;z-index:2;padding:clamp(26px,5vw,58px);max-width:820px}
+.hero h1{font-size:clamp(44px,7.4vw,86px);line-height:.98;margin:16px 0 18px}
+.hero h1 em{color:var(--gold2)}
+.hero p{font-size:clamp(16px,2vw,19px);line-height:1.65;color:rgba(248,241,222,.88);max-width:640px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{padding:15px 24px;border-radius:999px;font-weight:800;font-size:14px;transition:.25s;text-decoration:none;display:inline-block}
+.btn-gold{background:linear-gradient(160deg,#efd29a,var(--gold));color:#2c1f08;box-shadow:0 16px 34px rgba(198,154,75,.4)}
+.btn-gold:hover{filter:brightness(1.06)}
+.btn-ghost{background:rgba(255,252,245,.14);color:#f8f1de;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(12px)}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.hstat{padding:16px;border-radius:20px;background:rgba(255,252,245,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px)}
+.hstat b{font-family:Fraunces,serif;font-size:26px;font-weight:500;color:var(--gold2)}
+.hstat span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(248,241,222,.75);margin-top:4px;line-height:1.5}
+section{margin-top:64px;scroll-margin-top:110px}
+.sec-head{max-width:760px;margin-bottom:26px}
+.sec-head h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:12px 0}
+.sec-head p{color:var(--muted);line-height:1.7;font-size:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{padding:26px;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-5px)}
+.card .num{font-family:Fraunces,serif;font-size:15px;color:var(--gold);letter-spacing:.2em}
+.card h3{font-size:26px;margin:12px 0 10px}
+.card p{color:var(--muted);line-height:1.7;margin:0}
+.icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(150deg,#fdf6e3,#ecd9ab);color:#8a6425;margin-bottom:16px}
+.icon svg{width:26px;height:26px}
+.choice{cursor:pointer;text-align:left;width:100%;color:var(--ink)}
+.choice.on{outline:2px solid var(--gold);background:linear-gradient(160deg,rgba(255,248,230,.95),rgba(246,232,200,.75))}
+/* calculator */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:stretch}
+.calc-box{padding:clamp(24px,4vw,38px)}
+.field{margin:22px 0}
+.field label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:10px}
+.field label output{color:#8a6425;font-family:Fraunces,serif;font-size:19px}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{padding:11px 18px;border-radius:999px;background:rgba(255,252,245,.65);border:1px solid var(--line);font-weight:700;font-size:13px;transition:.25s}
+.seg button.on{background:var(--jungle);color:#f7ecd2;border-color:var(--jungle)}
+.result{background:linear-gradient(155deg,#17402e,#0b241a);color:#f8f1de;border-radius:var(--r);padding:clamp(24px,4vw,38px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.result:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-140px;top:-160px;background:radial-gradient(circle,rgba(231,201,135,.4),transparent 65%)}
+.result .big{font-family:Fraunces,serif;font-size:clamp(40px,5vw,58px);color:var(--gold2);margin:8px 0 4px}
+.rows{margin-top:22px;border-top:1px solid rgba(255,255,255,.16)}
+.row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14px}
+.row span{color:rgba(248,241,222,.72)} .row b{font-weight:800;text-align:right}
+.note{font-size:12px;line-height:1.6;color:rgba(248,241,222,.6);margin-top:16px}
+.note.dark{color:var(--muted)}
+/* destinations */
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;touch-action:pan-x}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;padding:11px 18px;border-radius:999px;background:rgba(255,252,245,.65);border:1px solid var(--line);font-weight:700;font-size:13px;white-space:nowrap}
+.filters button.on{background:var(--gold);color:#2c1f08;border-color:var(--gold)}
+.dest{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.villa{overflow:hidden;border-radius:var(--r);background:rgba(255,252,245,.8);border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow);animation:rise .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.villa .art{height:190px;position:relative;overflow:hidden}
+.villa .art:before{content:"";position:absolute;inset:auto -20% -55% -20%;height:80%;border-radius:50%;background:rgba(255,252,245,.22)}
+.villa .tag{position:absolute;top:14px;left:14px;padding:7px 12px;border-radius:999px;background:rgba(11,36,26,.55);color:#f7ecd2;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.villa .body{padding:22px}
+.villa h3{font-size:27px;margin:0 0 6px}
+.villa p{color:var(--muted);line-height:1.65;font-size:14px;margin:0 0 16px}
+.villa .meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.villa .price b{font-family:Fraunces,serif;font-size:23px;color:#8a6425}
+.villa .price span{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.mini{padding:11px 16px;border-radius:999px;background:var(--jungle);color:#f7ecd2;font-weight:800;font-size:13px}
+/* dashboard */
+.dash{padding:clamp(24px,4vw,38px)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.kpi{padding:18px;border-radius:20px;background:rgba(255,252,245,.6);border:1px solid var(--line)}
+.kpi b{font-family:Fraunces,serif;font-size:29px;font-weight:500}
+.kpi span{display:block;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:5px;line-height:1.5}
+.bars{display:grid;gap:12px;margin-top:8px}
+.bar-row{display:grid;grid-template-columns:130px 1fr 92px;align-items:center;gap:12px;font-size:13px}
+.track{height:12px;border-radius:999px;background:rgba(23,35,29,.1);overflow:hidden}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--terra));width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:16px}
+.day{padding:13px 6px;text-align:center;border-radius:16px;background:rgba(255,252,245,.55);border:1px solid var(--line);font-size:12px;font-weight:700}
+.day b{display:block;font-family:Fraunces,serif;font-size:19px;margin-top:3px}
+.day.on{background:var(--jungle);color:#f7ecd2}
+/* Aura */
+.aura{display:grid;grid-template-columns:.92fr 1.08fr;gap:16px;align-items:stretch}
+.aura-card{padding:clamp(26px,4vw,40px);text-align:center;position:relative;overflow:hidden}
+.orb-wrap{position:relative;width:190px;height:190px;margin:8px auto 20px}
+.orb{position:absolute;inset:28px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff6da,#e7c987 34%,#c69a4b 58%,#7c5a20 88%);
+  box-shadow:0 26px 60px rgba(198,154,75,.5),inset 0 -18px 34px rgba(92,63,14,.45),inset 0 14px 26px rgba(255,255,255,.65);animation:breathe 4.6s ease-in-out infinite}
+.ring{position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(198,154,75,.55);border-top-color:transparent;animation:spin 9s linear infinite}
+.ring2{inset:-8px;border-color:rgba(18,53,40,.25);border-bottom-color:transparent;animation-duration:15s;animation-direction:reverse}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.aura-card.thinking .orb{animation-duration:1.1s}
+.aura-card.thinking .ring{animation-duration:2.2s}
+.waves{display:flex;justify-content:center;align-items:center;gap:5px;height:34px}
+.waves i{width:5px;border-radius:99px;background:var(--gold);height:10px;animation:wave 1.6s ease-in-out infinite}
+.waves i:nth-child(2){animation-delay:.15s}.waves i:nth-child(3){animation-delay:.3s}.waves i:nth-child(4){animation-delay:.45s}.waves i:nth-child(5){animation-delay:.6s}
+@keyframes wave{0%,100%{height:9px}50%{height:30px}}
+.chat{padding:clamp(22px,3.4vw,34px);display:flex;flex-direction:column}
+.msgs{flex:1;display:grid;gap:12px;align-content:start;min-height:260px;max-height:380px;overflow:auto;padding-right:4px}
+.msg{max-width:86%;padding:14px 17px;border-radius:20px;line-height:1.6;font-size:14.5px;animation:rise .45s both}
+.msg.aura-m{background:rgba(255,252,245,.75);border:1px solid var(--line);border-bottom-left-radius:6px}
+.msg.me{background:var(--jungle);color:#f7ecd2;justify-self:end;border-bottom-right-radius:6px}
+.msg b{color:#8a6425}.msg.me b{color:var(--gold2)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.chips button{padding:10px 15px;border-radius:999px;background:rgba(255,252,245,.7);border:1px solid var(--line);font-weight:700;font-size:13px}
+.ask{display:flex;gap:9px}
+.ask input{flex:1;min-width:0;padding:15px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,252,245,.85);outline:none}
+.ask button{padding:0 22px;border-radius:999px;background:linear-gradient(160deg,#efd29a,var(--gold));font-weight:800;color:#2c1f08}
+/* service + account */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.item{padding:22px}
+.item .art{height:110px;border-radius:18px;margin-bottom:16px;position:relative;overflow:hidden}
+.item h3{font-size:22px;margin:0 0 6px}.item p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 14px}
+.item .meta{display:flex;justify-content:space-between;align-items:center}
+.item .price{font-family:Fraunces,serif;font-size:22px;color:#8a6425}
+.out{opacity:.75}.out .tagline{color:var(--terra);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.account{padding:clamp(24px,4vw,38px)}
+.acct-rows{display:grid;gap:0;margin-top:14px}
+.acct-row{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.acct-row span{color:var(--muted)}
+.total-line{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 4px}
+.total-line b{font-family:Fraunces,serif;font-size:38px;color:#8a6425}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.split div{padding:18px;border-radius:20px;background:rgba(255,252,245,.6);border:1px solid var(--line)}
+.split b{font-family:Fraunces,serif;font-size:27px;display:block;margin-top:5px}
+.split span{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+footer{margin-top:70px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8;padding:0 20px}
+/* bottom nav */
+nav.bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;
+  display:flex;gap:6px;max-width:min(680px,calc(100vw - 24px));overflow-x:auto;scrollbar-width:none;touch-action:pan-x;
+  padding:8px;border-radius:999px;background:rgba(248,242,230,.78);backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);
+  border:1px solid rgba(255,255,255,.7);box-shadow:0 22px 50px rgba(11,36,26,.28),inset 0 1px 0 rgba(255,255,255,.85)}
+nav.bottom::-webkit-scrollbar{display:none}
+nav.bottom a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-weight:800;font-size:13px;padding:12px 18px;border-radius:999px;white-space:nowrap;transition:.25s}
+nav.bottom a.on,nav.bottom a:hover{background:var(--jungle);color:#f7ecd2}
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:18px;background:rgba(7,26,18,.55);backdrop-filter:blur(10px)}
+.modal.open{display:grid}
+.sheet{width:min(560px,100%);padding:28px;animation:rise .4s both}
+.sheet h3{font-size:30px;margin:8px 0}
+canvas#sign{width:100%;height:190px;border-radius:18px;background:rgba(255,252,245,.9);border:1.5px dashed rgba(138,100,37,.55);touch-action:none}
+.sheet .actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn-dark{background:var(--jungle);color:#f7ecd2}
+.btn-soft{background:rgba(255,252,245,.75);border:1px solid var(--line);color:var(--ink)}
+#toast{position:fixed;left:50%;transform:translate(-50%,24px);bottom:calc(96px + env(safe-area-inset-bottom));z-index:90;opacity:0;pointer-events:none;
+  display:flex;gap:12px;align-items:center;max-width:min(520px,calc(100vw - 32px));padding:15px 19px;border-radius:22px;
+  background:rgba(248,242,230,.88);backdrop-filter:blur(18px) saturate(135%);border:1px solid rgba(255,255,255,.75);box-shadow:0 22px 50px rgba(11,36,26,.3);
+  font-weight:700;font-size:14px;line-height:1.5;transition:.45s cubic-bezier(.2,.9,.25,1.2)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast .check{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#efd29a,var(--gold));color:#2c1f08;font-weight:900}
+.reveal{opacity:0;transform:translateY(26px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.grid3,.dest,.svc{grid-template-columns:1fr 1fr}.calc,.aura,.grid2{grid-template-columns:1fr}.hero-stats,.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid3,.dest,.svc{grid-template-columns:1fr}.hero{min-height:560px}.bar-row{grid-template-columns:96px 1fr 78px}.week{grid-template-columns:repeat(4,1fr)}.brand small{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap"><div class="head glass">
+  <a class="brand" href="#inicio"><span class="mark">T</span><span><b>TROBBU</b><small>Boutique Collection · Owners Club</small></span></a>
+  <button class="pill" onclick="go('aura')">Hablar con Aura</button>
+</div></header>
+
+<main class="wrap">
+<!-- HERO -->
+<div class="hero" id="inicio"><div class="hero-in">
+  <div class="eyebrow">Propiedad fraccionada · Aura Premium</div>
+  <h1>Su villa. Su semana.<br><em>Su decisión, cada año.</em></h1>
+  <p>Con TROBBU Owners Club usted es dueño de una fracción de una villa de lujo todo incluido. Cada año elige: vacacionar en su semana, intercambiarla por otro destino TROBBU o ponerla en renta y generar ingreso. Aura, su concierge inteligente, lo acompaña en todo.</p>
+  <div class="cta">
+    <a class="btn btn-gold" href="#propiedad">Calcular mi fracción</a>
+    <a class="btn btn-ghost" href="#destinos">Ver destinos</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><b>1 semana</b><span>por fracción, cada año</span></div>
+    <div class="hstat"><b>8 huéspedes</b><span>por villa, todo incluido</span></div>
+    <div class="hstat"><b>3 caminos</b><span>usar · intercambiar · rentar</span></div>
+    <div class="hstat"><b>Aura 24/7</b><span>concierge inteligente</span></div>
+  </div>
+</div></div>
+
+<!-- HOW -->
+<section id="como" class="reveal">
+  <div class="sec-head"><div class="eyebrow">Cómo funciona</div>
+  <h2>Ser dueño, sin cargar la casa</h2>
+  <p>La villa se divide en fracciones semanales. TROBBU opera todo —mayordomo, chef privado, limpieza, mantenimiento y seguridad— para que su semana siempre esté perfecta. Toque una opción y vea cómo cambia el cálculo.</p></div>
+  <div class="grid3" id="choices">
+    <button class="card glass choice on" data-mode="usar"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></div>
+      <div class="num">01</div><h3>Usar mi semana</h3><p>Vacaciones en su villa con familia o amigos, hasta 8 huéspedes, con servicio todo incluido y Aura organizando cada detalle.</p></button>
+    <button class="card glass choice" data-mode="rentar"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 4-6"/></svg></div>
+      <div class="num">02</div><h3>Ponerla en renta</h3><p>Si ese año no viaja, TROBBU renta su semana por usted y le deposita el ingreso. Usted solo decide; nosotros operamos.</p></button>
+    <button class="card glass choice" data-mode="intercambiar"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 4L3 8l4 4M3 8h13M17 20l4-4-4-4M21 16H8"/></svg></div>
+      <div class="num">03</div><h3>Intercambiar destino</h3><p>Cambie su semana por otra villa TROBBU: Tulum, San Miguel de Allende, Mérida, Mahahual o Los Cabos.</p></button>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="propiedad" class="reveal">
+  <div class="sec-head"><div class="eyebrow">Propiedad fraccionada</div>
+  <h2>Calcule su fracción</h2>
+  <p>Precios de ejemplo para este demo. Ajuste semanas y temporada; Aura separa inversión, valor de uso e ingreso estimado de renta.</p></div>
+  <div class="calc">
+    <div class="calc-box glass">
+      <div class="field"><label>Semanas por año <output id="oWeeks">1 semana</output></label>
+        <input type="range" id="weeks" min="1" max="4" step="1" value="1"></div>
+      <div class="field"><label>Temporada</label>
+        <div class="seg" id="season"><button data-v="35000" class="on">Baja · $35,000 USD</button><button data-v="42000">Alta · $42,000 USD</button></div></div>
+      <div class="field"><label>Destino</label>
+        <div class="seg" id="destSeg">
+          <button class="on" data-n="Tulum, Riviera Maya">Tulum</button><button data-n="San Miguel de Allende">San Miguel</button>
+          <button data-n="Mérida, Yucatán">Mérida</button><button data-n="Mahahual">Mahahual</button><button data-n="Los Cabos">Los Cabos</button>
+        </div></div>
+      <div class="field"><label>Qué hará con su semana</label>
+        <div class="seg" id="modeSeg"><button class="on" data-m="usar">Usarla</button><button data-m="rentar">Rentarla</button><button data-m="intercambiar">Intercambiarla</button></div></div>
+      <p class="note dark">Ejemplo ilustrativo. La renta estimada supone ocupación y tarifa de ejemplo; no es garantía de rendimiento. Condiciones reales según contrato de fracción.</p>
+    </div>
+    <div class="result">
+      <div class="eyebrow" style="color:var(--gold2)">Su fracción · <span id="rDest">Tulum, Riviera Maya</span></div>
+      <div class="big" id="rTotal">$35,000 USD</div>
+      <div id="rSub" style="color:rgba(248,241,222,.8)">1 semana al año, para siempre suya.</div>
+      <div class="rows">
+        <div class="row"><span>Valor de uso por año (ejemplo)</span><b id="rUse">$7,000 USD</b></div>
+        <div class="row"><span>Ingreso si la renta (ejemplo)</span><b id="rRent">$4,900 USD / año</b></div>
+        <div class="row"><span>Recuperación estimada</span><b id="rPayback">7.1 años</b></div>
+        <div class="row"><span>Decisión de este año</span><b id="rMode">Vacacionar en su villa</b></div>
+      </div>
+      <div class="cta"><button class="btn btn-gold" onclick="reserveFraction()">Apartar mi fracción</button>
+      <button class="btn btn-ghost" onclick="askAura('Quiero que me expliques mi fracción y qué me conviene este año')">Preguntar a Aura</button></div>
+      <p class="note">Aura registra su decisión y avisa al equipo Owners Club. En el demo no se cobra nada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinos" class="reveal">
+  <div class="sec-head"><div class="eyebrow">Destinos TROBBU</div>
+  <h2>Villas para ser dueño</h2>
+  <p>Colección boutique en crecimiento por México. Filtre por estado del proyecto y elija dónde quiere su semana.</p></div>
+  <div class="filters" id="filters">
+    <button class="on" data-f="todos">Todos</button><button data-f="abierto">Abierto</button>
+    <button data-f="pronto">Próxima apertura</button><button data-f="playa">Playa</button><button data-f="ciudad">Ciudad / hacienda</button>
+  </div>
+  <div class="dest" id="destGrid"></div>
+</section>
+
+<!-- OWNERS DASHBOARD -->
+<section id="semana" class="reveal">
+  <div class="sec-head"><div class="eyebrow">Owners Club</div>
+  <h2>Mi semana, bajo control</h2>
+  <p>Su panel de propietario: semana asignada, decisión del año, ingreso de renta y privilegios del club, en un solo lugar.</p></div>
+  <div class="dash glass">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:baseline">
+      <h3 class="serif" style="font-size:30px;margin:0">Villa Ceiba · Tulum</h3>
+      <span class="eyebrow">Fracción 32 · Semana de ejemplo</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b id="kDecision">Usar</b><span>Decisión de este año</span></div>
+      <div class="kpi"><b>8</b><span>Huéspedes incluidos</span></div>
+      <div class="kpi"><b id="kRent">$0</b><span>Ingreso de renta estimado</span></div>
+      <div class="kpi"><b>Prioridad</b><span>Reserva de semanas extra</span></div>
+    </div>
+    <div class="eyebrow" style="margin-top:8px">Su semana día a día</div>
+    <div class="week" id="weekRow"></div>
+    <div class="eyebrow" style="margin:26px 0 6px">Cómo se reparte el valor de su semana (ejemplo)</div>
+    <div class="bars" id="bars"></div>
+    <p class="note dark">Privilegios Owners Club: prioridad para semanas adicionales, eventos exclusivos de propietarios y línea directa con concierge todo el año.</p>
+  </div>
+</section>
+
+<!-- AURA -->
+<section id="aura" class="reveal">
+  <div class="sec-head"><div class="eyebrow">Aura Premium</div>
+  <h2>Aura cuida su propiedad</h2>
+  <p>La inteligencia de TROBBU: le recomienda qué hacer con su semana, organiza su estancia, pide por usted en la villa y lleva su cuenta con firma en pantalla.</p></div>
+  <div class="aura">
+    <div class="aura-card glass" id="auraCard">
+      <div class="orb-wrap"><div class="ring ring2"></div><div class="ring"></div><div class="orb"></div></div>
+      <h3 class="serif" style="font-size:34px;margin:0 0 6px">Aura</h3>
+      <p style="color:var(--muted);line-height:1.7;margin:0 auto;max-width:340px" id="auraStatus">Su concierge inteligente, despierta. Pregúnteme por su semana, su renta o su estancia.</p>
+      <div class="waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <button class="btn btn-dark" onclick="speakAura()">Escuchar a Aura</button>
+    </div>
+    <div class="chat glass">
+      <div class="msgs" id="msgs"></div>
+      <div class="chips">
+        <button onclick="askAura('¿Me conviene usar o rentar mi semana este año?')">¿Usar o rentar?</button>
+        <button onclick="askAura('Quiero intercambiar mi semana a San Miguel')">Intercambiar destino</button>
+        <button onclick="askAura('Prepárame la villa para 8 personas')">Preparar mi villa</button>
+        <button onclick="askAura('¿Cuánto vale mi fracción?')">Valor de mi fracción</button>
+      </div>
+      <form class="ask" onsubmit="return sendAsk(event)">
+        <input id="askInput" placeholder="Pregúntele a Aura…" autocomplete="off">
+        <button type="submit">Enviar</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- IN-VILLA SERVICE -->
+<section id="servicio" class="reveal">
+  <div class="sec-head"><div class="eyebrow">En su villa</div>
+  <h2>Servicio con firma, sin llamadas</h2>
+  <p>Desde la tablet de la villa: pida botellas y platillos, firme en pantalla y se carga a su cuenta de propietario. Precios de ejemplo del demo.</p></div>
+  <div class="svc" id="svcGrid"></div>
+</section>
+
+<!-- ACCOUNT -->
+<section id="cuenta" class="reveal">
+  <div class="sec-head"><div class="eyebrow">Cuenta y contaduría</div>
+  <h2>Cierre claro, separado por Aura</h2>
+  <p>Al cerrar, Aura separa venta y propina automáticamente. Ejemplo: $1,000 firmados = $850 de venta + $150 de propina.</p></div>
+  <div class="grid2">
+    <div class="account glass">
+      <h3 class="serif" style="font-size:28px;margin:0">Cuenta de la villa</h3>
+      <div class="acct-rows" id="acctRows"><div class="acct-row"><span>Sin cargos todavía. Pida algo arriba y firme.</span><b>$0</b></div></div>
+      <div class="total-line"><span style="font-weight:800">Total firmado</span><b id="acctTotal">$0</b></div>
+      <div class="split">
+        <div><span>Venta</span><b id="splitSale">$0</b></div>
+        <div><span>Propina</span><b id="splitTip">$0</b></div>
+      </div>
+      <div class="cta"><button class="btn btn-gold" onclick="closeAccount()">Cerrar cuenta</button>
+      <button class="btn btn-soft" onclick="demoClose()">Ver ejemplo $1,000</button></div>
+    </div>
+    <div class="account glass">
+      <h3 class="serif" style="font-size:28px;margin:0">Contaduría Owners</h3>
+      <div class="kpis" style="grid-template-columns:1fr 1fr">
+        <div class="kpi"><b id="cSales">$0</b><span>Ventas netas</span></div>
+        <div class="kpi"><b id="cTips">$0</b><span>Propinas</span></div>
+        <div class="kpi"><b id="cCloses">0</b><span>Cierres</span></div>
+        <div class="kpi"><b id="cRent">$0</b><span>Renta de semanas</span></div>
+      </div>
+      <div class="acct-rows" id="closeRows"><div class="acct-row"><span>Últimos cierres</span><b>—</b></div></div>
+      <p class="note dark">En producción, esta contaduría vive en su propia web conectada con Aura, para que administración vea ventas, propinas y rentas en vivo.</p>
+      <div class="cta"><a class="btn btn-dark" href="../demo-trobbu-aura-contaduria/">Abrir contaduría conectada</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b style="letter-spacing:.28em;color:var(--ink)">TROBBU</b> · Boutique Collection · Owners Club<br>
+  Demo Aura Premium — precios, semanas e ingresos de ejemplo. Sin cobro real.
+</footer>
+
+<nav class="bottom" id="bottomNav">
+  <a href="#inicio" class="on">Inicio</a><a href="#propiedad">Mi fracción</a><a href="#destinos">Destinos</a>
+  <a href="#semana">Mi semana</a><a href="#aura">Aura</a><a href="#servicio">En villa</a><a href="#cuenta">Cuenta</a>
+</nav>
+
+<div class="modal" id="signModal" role="dialog" aria-modal="true" aria-label="Firma en pantalla">
+  <div class="sheet glass">
+    <div class="eyebrow">Firma en pantalla</div>
+    <h3 id="signTitle">Confirmar cargo</h3>
+    <p style="color:var(--muted);line-height:1.65" id="signText">Firme con el dedo para cargar a su cuenta de propietario.</p>
+    <canvas id="sign" width="1000" height="380"></canvas>
+    <div class="actions">
+      <button class="btn btn-gold" onclick="confirmSign()">Firmar y cargar</button>
+      <button class="btn btn-soft" onclick="clearSign()">Borrar firma</button>
+      <button class="btn btn-soft" onclick="closeSign()">Cancelar</button>
+    </div>
+  </div>
+</div>
+<div id="toast"><span class="check">✓</span><span id="toastText"></span></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=(n,c='USD')=>'$'+Math.round(n).toLocaleString('es-MX')+' '+c;
+const mxn=n=>'$'+Math.round(n).toLocaleString('es-MX');
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+let toastT;function toast(t){$('#toastText').textContent=t;$('#toast').classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>$('#toast').classList.remove('show'),4200)}
+
+/* ---------- state ---------- */
+let state={weeks:1,price:35000,dest:'Tulum, Riviera Maya',mode:'usar'};
+const modeText={usar:'Vacacionar en su villa',rentar:'En renta con TROBBU',intercambiar:'Intercambio de destino'};
+function calc(){
+  const total=state.weeks*state.price;
+  const use=state.weeks*7000, rent=Math.round(use*.7);
+  $('#oWeeks').textContent=state.weeks+(state.weeks===1?' semana':' semanas');
+  $('#rDest').textContent=state.dest;
+  $('#rTotal').textContent=money(total);
+  $('#rSub').textContent=state.weeks+(state.weeks===1?' semana':' semanas')+' al año, para siempre suya'+(state.weeks>1?'s':'')+'.';
+  $('#rUse').textContent=money(use);
+  $('#rRent').textContent=money(rent)+' / año';
+  $('#rPayback').textContent=(total/rent).toFixed(1)+' años';
+  $('#rMode').textContent=modeText[state.mode];
+  $('#kDecision').textContent={usar:'Usar',rentar:'Rentar',intercambiar:'Intercambiar'}[state.mode];
+  $('#kRent').textContent=state.mode==='rentar'?money(rent):'$0';
+  renderBars(use,rent);
+}
+function renderBars(use,rent){
+  const rows=[['Valor de uso',use],['Renta estimada',rent],['Intercambio',Math.round(use*.9)]];
+  const max=Math.max(...rows.map(r=>r[1]));
+  $('#bars').innerHTML=rows.map(r=>`<div class="bar-row"><span>${r[0]}</span><div class="track"><div class="fill" style="width:${r[1]/max*100}%"></div></div><b>${money(r[1])}</b></div>`).join('');
+}
+$('#weeks').addEventListener('input',e=>{state.weeks=+e.target.value;calc()});
+function seg(id,fn){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$(id+' button').forEach(x=>x.classList.toggle('on',x===b));fn(b)})}
+seg('#season',b=>{state.price=+b.dataset.v;calc()});
+seg('#destSeg',b=>{state.dest=b.dataset.n;calc()});
+seg('#modeSeg',b=>setMode(b.dataset.m));
+function setMode(m){state.mode=m;
+  $$('#modeSeg button').forEach(x=>x.classList.toggle('on',x.dataset.m===m));
+  $$('#choices .choice').forEach(x=>x.classList.toggle('on',x.dataset.mode===m));
+  calc();
+}
+$('#choices').addEventListener('click',e=>{const c=e.target.closest('.choice');if(c){setMode(c.dataset.mode);toast('Decisión registrada: '+modeText[state.mode]+'. Aura lo deja listo en su panel.')}});
+function reserveFraction(){toast('Fracción apartada en el demo: '+state.weeks+' semana(s) en '+state.dest+' por '+money(state.weeks*state.price)+'. El equipo Owners Club le contactaría para firmar.');auraSay('Aparté su fracción de ejemplo en <b>'+state.dest+'</b>. Cuando quiera, revisamos contrato, semana exacta y forma de pago con el equipo Owners Club.')}
+
+/* ---------- destinations ---------- */
+const DEST=[
+ {n:'Tulum',s:'Riviera Maya',v:'10 villas · selva y mar',d:'La primera colección: villas todo incluido con alberca privada y mayordomo, entre la selva de Tulum.',f:['abierto','playa'],tag:'Abierto',g:'linear-gradient(150deg,#2e6b4f,#0b241a)'},
+ {n:'San Miguel de Allende',s:'Guanajuato',v:'15 villas · centro histórico',d:'Villas de tres niveles a pasos de la Parroquia, para hasta 8 huéspedes con chef privado.',f:['pronto','ciudad'],tag:'Próxima apertura',g:'linear-gradient(150deg,#b96a44,#5e2f1a)'},
+ {n:'Mérida',s:'Yucatán · Hacienda Dzoyolá',v:'25 villas · hacienda colonial',d:'Villas privadas alrededor de una hacienda restaurada del siglo XVIII, con amenidades de resort.',f:['pronto','ciudad'],tag:'En desarrollo',g:'linear-gradient(150deg,#c69a4b,#6e4f16)'},
+ {n:'Mahahual',s:'Riviera Maya',v:'25 villas · frente al Caribe',d:'La colección crece hacia el sur del Caribe mexicano, con el mismo modelo de fracción semanal.',f:['pronto','playa'],tag:'En desarrollo',g:'linear-gradient(150deg,#2f7d8c,#0d3540)'},
+ {n:'Los Cabos',s:'Baja California Sur',v:'32 villas · desierto y mar',d:'El siguiente gran destino de la colección, pensado para propietarios que intercambian entre costas.',f:['pronto','playa'],tag:'En desarrollo',g:'linear-gradient(150deg,#8c6a2f,#3a2a0d)'},
+ {n:'Madrid',s:'Europa',v:'Expansión internacional',d:'La visión TROBBU cruza el Atlántico: su semana mexicana podrá intercambiarse por Europa.',f:['pronto','ciudad'],tag:'Visión',g:'linear-gradient(150deg,#4a4a6b,#1d1d33)'}
+];
+function renderDest(f='todos'){
+  $('#destGrid').innerHTML=DEST.filter(d=>f==='todos'||d.f.includes(f)).map((d,i)=>`
+   <article class="villa" style="animation-delay:${i*70}ms">
+     <div class="art" style="background:${d.g}"><span class="tag">${d.tag}</span></div>
+     <div class="body"><h3>${d.n}</h3><p><b style="color:var(--ink)">${d.s}</b> · ${d.v}<br>${d.d}</p>
+     <div class="meta"><div class="price"><b>$35,000 USD</b><span>fracción desde · ejemplo</span></div>
+     <button class="mini" onclick="pickDest('${d.n}')">Quiero aquí</button></div></div>
+   </article>`).join('');
+}
+function pickDest(n){state.dest=n;$$('#destSeg button').forEach(x=>x.classList.toggle('on',x.dataset.n.startsWith(n)));calc();go('propiedad');toast('Destino elegido: '+n+'. Ajuste semanas y temporada en la calculadora.')}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#filters button').forEach(x=>x.classList.toggle('on',x===b));renderDest(b.dataset.f)});
+renderDest();
+
+/* week */
+const days=['Sáb','Dom','Lun','Mar','Mié','Jue','Vie'];
+$('#weekRow').innerHTML=days.map((d,i)=>`<div class="day ${i===0||i===6?'on':''}">${d}<b>${8+i}</b>${i===0?'Llegada':i===6?'Salida':'Villa'}</div>`).join('');
+
+/* ---------- Aura ---------- */
+const msgs=$('#msgs');
+function addMsg(html,me=false){const d=document.createElement('div');d.className='msg '+(me?'me':'aura-m');d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function auraSay(html){addMsg(html)}
+auraSay('Hola, soy <b>Aura</b>. Su fracción en <b>Tulum</b> está lista para decidir: usarla, rentarla o intercambiarla. ¿Qué le gustaría hacer este año?');
+function auraReply(q){
+  q=q.toLowerCase();
+  const total=money(state.weeks*state.price), rent=money(state.weeks*4900);
+  if(/rent|ingreso|ganar/.test(q))return 'Si pone su semana en renta, el ingreso estimado de ejemplo es <b>'+rent+' al año</b>. TROBBU opera la renta completa y le deposita; usted conserva la propiedad y puede usarla el año siguiente.';
+  if(/intercamb|san miguel|mérida|merida|cabos|mahahual|madrid|destino/.test(q))return 'Claro. Puedo mover su semana a otro destino TROBBU según disponibilidad. Su fracción actual vale <b>'+total+'</b> de ejemplo; el intercambio no le quita la propiedad, solo cambia dónde vacaciona este año.';
+  if(/valor|cuesta|precio|fracci/.test(q))return 'Su fracción de ejemplo: <b>'+state.weeks+' semana(s)</b> en <b>'+state.dest+'</b> por <b>'+total+'</b>. Incluye villa para 8, todo incluido, mayordomo y operación completa de TROBBU.';
+  if(/villa|prepar|personas|huésped|huesped|llegada/.test(q))return 'Dejo su villa lista para <b>8 huéspedes</b>: chef privado, alberca, bebidas frías y mayordomo asignado. Abajo, en «En su villa», puede pedir botellas y platillos firmando en pantalla.';
+  if(/usar|vacacion|conviene/.test(q))return 'Mi recomendación: si este año sí viaja, <b>úsela</b> —el valor de uso de ejemplo es '+money(state.weeks*7000)+'—. Si no viaja, <b>réntela</b> y reciba unos '+rent+'. Usted decide cada año, sin perder su fracción.';
+  if(/firma|cuenta|propina|cierre/.test(q))return 'En su villa todo se firma en pantalla y se carga a su cuenta. Al cerrar separo venta y propina: por ejemplo, <b>$1,000 = $850 de venta + $150 de propina</b>, y queda en contaduría.';
+  return 'Entendido. Puedo ayudarle con su semana, renta, intercambio, preparación de la villa y su cuenta. Su decisión actual: <b>'+modeText[state.mode]+'</b> en '+state.dest+'.';
+}
+function askAura(q){go('aura');addMsg(q,true);think(q)}
+function sendAsk(e){e.preventDefault();const v=$('#askInput').value.trim();if(!v)return false;$('#askInput').value='';addMsg(v,true);think(v);return false}
+function think(q){
+  const card=$('#auraCard');card.classList.add('thinking');
+  $('#auraStatus').textContent='Aura está pensando en su semana…';
+  const d=addMsg('<b>Aura</b> está pensando…');
+  setTimeout(()=>{d.innerHTML=auraReply(q);card.classList.remove('thinking');
+    $('#auraStatus').textContent='Su concierge inteligente, despierta. Pregúnteme por su semana, su renta o su estancia.';
+    msgs.scrollTop=msgs.scrollHeight},900);
+}
+function speakAura(){
+  const t='Hola, soy Aura, su concierge inteligente en Trobbu. Su semana está lista: úsela, rén tela o intercámbiela. Yo me encargo del resto.';
+  try{const u=new SpeechSynthesisUtterance(t.replace('rén tela','réntela'));u.lang='es-MX';u.rate=.96;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+  toast('Aura le saluda. Si el dispositivo no permite voz, lea su mensaje en el chat.');
+}
+
+/* ---------- in-villa service + signature + accounting ---------- */
+const ITEMS=[
+ {n:'Botella Reserva del Mayordomo',d:'Tinto de la casa, servido en su villa a temperatura ideal.',p:1450,g:'linear-gradient(150deg,#5e2432,#2a0f16)',ok:true},
+ {n:'Cena de chef privado',d:'Menú de degustación para la villa, preparado al momento.',p:3200,g:'linear-gradient(150deg,#b96a44,#5e2f1a)',ok:true},
+ {n:'Desayuno en la alberca',d:'Charola flotante con fruta, pan dulce y café de altura.',p:850,g:'linear-gradient(150deg,#c69a4b,#6e4f16)',ok:true},
+ {n:'Botella Gran Reserva 2015',d:'Edición limitada. Hoy no está en cava; Aura la localiza.',p:4800,g:'linear-gradient(150deg,#2e2e4a,#12121f)',ok:false},
+ {n:'Cata privada al atardecer',d:'Sommelier en su terraza con maridaje de quesos mexicanos.',p:2100,g:'linear-gradient(150deg,#2f7d8c,#0d3540)',ok:true},
+ {n:'Masaje en villa',d:'Sesión de 60 minutos sin salir de su fracción.',p:1600,g:'linear-gradient(150deg,#2e6b4f,#0b241a)',ok:true}
+];
+$('#svcGrid').innerHTML=ITEMS.map((it,i)=>`
+ <article class="item glass ${it.ok?'':'out'}">
+   <div class="art" style="background:${it.g}"></div>
+   ${it.ok?'':'<div class="tagline">Sin existencia hoy</div>'}
+   <h3>${it.n}</h3><p>${it.d}</p>
+   <div class="meta"><span class="price">${mxn(it.p)}</span>
+   ${it.ok?`<button class="mini" onclick="order(${i})">Pedir y firmar</button>`
+          :`<button class="mini" onclick="locate(${i})">Localizarla rápido</button>`}
+   </div></article>`).join('');
+function locate(i){toast('Aura localizó «'+ITEMS[i].n+'»: proveedor cercano, entrega estimada hoy por la tarde. Se la aparto sin cargo hasta que firme.');auraSay('Localicé la <b>'+ITEMS[i].n+'</b> con el proveedor más rápido. Cuando llegue a cava, le aviso para que la firme en pantalla.')}
+let pending=null, account=[], closes=[];
+try{closes=JSON.parse(localStorage.getItem('trobbu_aura_closes')||'[]')}catch(e){closes=[]}
+function order(i){pending=ITEMS[i];$('#signTitle').textContent=pending.n+' · '+mxn(pending.p);
+  $('#signText').textContent='Firme con el dedo para cargar '+mxn(pending.p)+' a su cuenta de propietario.';clearSign();$('#signModal').classList.add('open')}
+function closeSign(){$('#signModal').classList.remove('open');pending=null}
+const cv=$('#sign'),ctx=cv.getContext('2d');let drawing=false,hasSign=false;
+function pos(e){const r=cv.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return[(t.clientX-r.left)*cv.width/r.width,(t.clientY-r.top)*cv.height/r.height]}
+cv.addEventListener('pointerdown',e=>{drawing=true;hasSign=true;const[x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y);e.preventDefault()});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const[x,y]=pos(e);ctx.lineWidth=5;ctx.lineCap='round';ctx.strokeStyle='#17231d';ctx.lineTo(x,y);ctx.stroke();e.preventDefault()});
+addEventListener('pointerup',()=>drawing=false);
+function clearSign(){ctx.clearRect(0,0,cv.width,cv.height);hasSign=false}
+function confirmSign(){
+  if(!pending)return;
+  if(!hasSign){toast('Firme en el recuadro para confirmar el cargo.');return}
+  account.push(pending);const it=pending;closeSign();renderAccount();
+  toast('Firmado: '+it.n+' cargado a su cuenta por '+mxn(it.p)+'.');
+  auraSay('Cargo firmado: <b>'+it.n+'</b> por '+mxn(it.p)+'. Va en camino a su villa y ya está en su cuenta.');
+}
+function totals(){const t=account.reduce((a,i)=>a+i.p,0);return{t,sale:Math.round(t*.85),tip:t-Math.round(t*.85)}}
+function renderAccount(){
+  const{t,sale,tip}=totals();
+  $('#acctRows').innerHTML=account.length?account.map(i=>`<div class="acct-row"><span>${i.n}</span><b>${mxn(i.p)}</b></div>`).join('')
+    :'<div class="acct-row"><span>Sin cargos todavía. Pida algo arriba y firme.</span><b>$0</b></div>';
+  $('#acctTotal').textContent=mxn(t);$('#splitSale').textContent=mxn(sale);$('#splitTip').textContent=mxn(tip);
+}
+function demoClose(){account=[{n:'Ejemplo Aura',p:1000}];renderAccount();toast('Ejemplo: $1,000 firmados = $850 de venta + $150 de propina.');go('cuenta')}
+function closeAccount(){
+  const{t,sale,tip}=totals();
+  if(!t){toast('Su cuenta está en cero. Pida algo en la villa y firme para cerrar.');return}
+  closes.unshift({t,sale,tip,when:new Date().toLocaleString('es-MX')});
+  try{localStorage.setItem('trobbu_aura_closes',JSON.stringify(closes.slice(0,20)))}catch(e){}
+  account=[];renderAccount();renderCloses();
+  toast('Cuenta cerrada: '+mxn(t)+' = '+mxn(sale)+' de venta + '+mxn(tip)+' de propina.');
+  auraSay('Cuenta cerrada y separada: <b>'+mxn(sale)+' de venta</b> y <b>'+mxn(tip)+' de propina</b>. Ya quedó en contaduría.');
+}
+function renderCloses(){
+  $('#cSales').textContent=mxn(closes.reduce((a,c)=>a+c.sale,0));
+  $('#cTips').textContent=mxn(closes.reduce((a,c)=>a+c.tip,0));
+  $('#cCloses').textContent=closes.length;
+  $('#cRent').textContent=state.mode==='rentar'?money(state.weeks*4900):'$0';
+  $('#closeRows').innerHTML=closes.length?closes.slice(0,5).map(c=>`<div class="acct-row"><span>${c.when}</span><b>${mxn(c.t)} · venta ${mxn(c.sale)} · propina ${mxn(c.tip)}</b></div>`).join('')
+    :'<div class="acct-row"><span>Últimos cierres</span><b>—</b></div>';
+}
+renderAccount();renderCloses();calc();
+
+/* reveal + nav active */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+$$('.reveal').forEach(el=>io.observe(el));
+const navLinks=$$('#bottomNav a');
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+  navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));
+  const on=$('#bottomNav a.on');if(on)on.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+}}),{rootMargin:'-40% 0px -55% 0px'});
+['inicio','propiedad','destinos','semana','aura','servicio','cuenta'].forEach(id=>{const el=document.getElementById(id);if(el)io2.observe(el)});
+</script>
+</body>
+</html>
